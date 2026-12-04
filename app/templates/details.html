@@ -46,17 +46,7 @@
         <p class="detail-size">
           Height: <span class="pokemon-height">{{ pokemon["height"] / 10 }} m</span>   Weight:
           <span class="pokemon-weight">
-            {% if pokemon["weight"] > 4000 %}
-              <span class="size-superheavy">Super Heavy</span>
-            {% elif pokemon["weight"] > 1000 %}
-              <span class="size-heavy">Heavy</span>
-            {% elif pokemon["weight"] > 500 %}
-              <span class="size-normal">Normal</span>
-            {% elif pokemon["weight"] > 100 %}
-              <span class="size-light">Light</span>
-            {% else %}
-              <span class="size-superlight">Super Light</span>
-            {% endif %}
+            <span class="size-{{ pokemon.weight_category()|lower|replace(' ', '') }}">{{ pokemon.weight_category() }}</span>
           </span>
         </p>
 
@@ -108,16 +98,16 @@
               <tr><th>Name</th><th>Type</th><th>Power</th><th>Accuracy</th><th>URL</th></tr>
             </thead>
             <tbody>
-              {% for move in pokemon["moves"] %}
+              {% for move in pokemon.moves %}
               <tr>
-                <td class="moves-table-name">{{ move["name"]|replace('-', ' ')|capitalize }}</td>
+                <td class="moves-table-name">{{ move.name|replace('-', ' ')|capitalize }}</td>
                 <td>
-                  <span class="type type-{{ move['type'] }}">{{ move["type"] }}</span>
+                  <span class="type type-{{ move.type }}">{{ move.type }}</span>
                 </td>
-                <td class="moves-table-num">{{ move["power"] if move["power"] is not none else '—' }}</td>
-                <td class="moves-table-num">{{ move["accuracy"] if move["accuracy"] is not none else '—' }}</td>
+                <td class="moves-table-num">{{ move.power if move.power is not none else '—' }}</td>
+                <td class="moves-table-num">{{ move.accuracy if move.accuracy is not none else '—' }}</td>
                 <td>
-                  <a class="moves-table-link" href="{{ move['url'] }}" target="_blank" rel="noopener">Ver ↗</a>
+                  <a class="moves-table-link" href="{{ move.url }}" target="_blank" rel="noopener">Ver ↗</a>
                 </td>
               </tr>
               {% endfor %}

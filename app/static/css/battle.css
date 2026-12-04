@@ -460,3 +460,162 @@ meter::-moz-meter-bar {
   right: calc(var(--u) * 1.5);
   z-index: 10;
 }
+
+.move-button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  text-transform: capitalize;
+  cursor: pointer;
+}
+
+.move-button:hover:not(:disabled) {
+  color: var(--orange);
+}
+
+.move-button:disabled {
+  opacity: .5;
+  cursor: default;
+}
+
+.battle-panel {
+  position: absolute;
+  z-index: 6;
+  right: calc(var(--u)*1.5);
+  top: calc(var(--u)*6);
+  bottom: calc(var(--u)*2.4);
+  width: calc(var(--u)*16);
+  display: flex;
+  flex-direction: column;
+  gap: .6em;
+  padding: .8em 1em;
+  font-size: var(--fs);
+  background: rgba(8, 12, 30, .86);
+  border: .25em solid var(--orange);
+  border-radius: 1em;
+  box-shadow: 0 0 0 2px #050805, 0 .6em 1.6em rgba(0, 0, 0, .55);
+}
+
+.battle-panel h2 {
+  margin: 0;
+  font-size: 1em;
+  color: var(--orange);
+  text-transform: uppercase;
+  letter-spacing: .8px;
+}
+
+.battle-panel p {
+  margin: 0;
+}
+
+.battle-error {
+  color: #ff8a80;
+  font-weight: 700;
+}
+
+.battle-turn {
+  color: var(--lime);
+}
+
+.battle-end {
+  display: flex;
+  flex-direction: column;
+  gap: .5em;
+  font-weight: 700;
+}
+
+.battle-end button,
+.battle-end a {
+  padding: .4em .8em;
+  border: 2px solid var(--orange);
+  border-radius: 999px;
+  background: none;
+  color: #fff;
+  font: inherit;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.battle-log {
+  flex: 1;
+  overflow-y: auto;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.battle-log li {
+  position: relative;
+  margin-bottom: .4em;
+  padding-left: 1.4em;
+}
+
+.battle-log li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: .35em;
+  width: .75em;
+  height: .75em;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #ffb27a, var(--orange) 60%, #c4561a);
+  box-shadow: 0 0 0 2px #050805;
+}
+
+.battle-end form,
+.battle-end button {
+  width: 100%;
+}
+
+@media (max-aspect-ratio:1/1) {
+  .battle-panel {
+    left: 3vw;
+    right: 3vw;
+    top: 7svh;
+    bottom: auto;
+    width: auto;
+    height: 18svh;
+  }
+}
+
+/* Toda la fila del ataque es clicable */
+.starter-info tr {
+  position: relative;
+}
+
+.move-button::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.starter-info tr:has(.move-button:not(:disabled)):hover td {
+  background: rgba(236, 112, 36, .18);
+  color: var(--orange);
+}
+
+/* Logout más pequeño en la pantalla de batalla */
+.logout-button {
+  font-size: var(--fs);
+  padding: .45em 1.3em;
+  border-width: 3px;
+  box-shadow: 0 0 0 2px var(--green), 0 0 12px rgba(95, 226, 122, .6), 0 4px 0 #000;
+}
+
+.starter-sprite {
+  width: calc(var(--starter-w) * .6);
+  left: calc(var(--starter-x) + var(--starter-w) * .2);
+  bottom: calc(var(--u)*5);
+}
+
+@media (max-aspect-ratio:1/1) {
+  .starter-sprite {
+    bottom: 38svh;
+  }
+}

@@ -1,5 +1,6 @@
 import json
 from pathlib import Path
+from app.models.move import Move
 from app.models.pokemon import Pokemon
 
 URL_POKEMON_DATA = Path(__file__).resolve().parent.parent.parent / "data" / "pokemons-spooky.json"
@@ -11,7 +12,10 @@ def load_data():
 def get_pokemons():
     pokemons = []
     for pokemon in load_data():
-        pokemons.append(Pokemon(pokemon["id"], pokemon["name"], pokemon["types"], pokemon["weight"], pokemon["height"], pokemon["sprites"], pokemon["stats"], pokemon["moves"]))
+        moves = []
+        for move in pokemon["moves"]:
+            moves.append(Move(**move))
+        pokemons.append(Pokemon(pokemon["id"], pokemon["name"], pokemon["types"], pokemon["weight"], pokemon["height"], pokemon["sprites"], pokemon["stats"], moves))
     return pokemons  
 
 def get_pokemon_by_id(id):
@@ -25,6 +29,7 @@ def get_pokemon_by_name(name):
         if pokemon.name == name:
             return pokemon
     return None
+
 
 def filter_by_name(pokemon_list, pokemon_name):
     filtered_pokemon = []
@@ -75,7 +80,7 @@ def filter_by_move_type(pokemon_list, move_type):
 
     for pokemon in pokemon_list:
         for move in pokemon.moves:
-            if move_type == move["type"] and pokemon not in filtered_pokemon:
+            if move_type == move.type and pokemon not in filtered_pokemon:
                 filtered_pokemon.append(pokemon)
 
     return filtered_pokemon

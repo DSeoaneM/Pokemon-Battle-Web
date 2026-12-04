@@ -11,3 +11,15 @@ class Pokemon:
     sprites: dict
     stats: list[dict]
     moves: list[Move]
+
+    def weight_category(self):
+        if self.weight > 4000:
+            return "Super Heavy"
+        elif self.weight > 1000:
+            return "Heavy"
+        elif self.weight > 500:
+            return "Normal"
+        elif self.weight > 100:
+            return "Light"
+        else:
+            return "Super Light"

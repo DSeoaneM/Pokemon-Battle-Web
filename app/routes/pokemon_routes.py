@@ -40,6 +40,7 @@ def pokemon_list():
             error.append("Pokémon name invalid. Choose a Pokémon from the list")
         else:
             session["starter_name"] = starter_name
+            session.pop("battle", None)
             return redirect(url_for("battle.battle"))
 
         session["battle_error"] = error
@@ -47,7 +48,6 @@ def pokemon_list():
     
     error = session.pop("battle_error", None)
     return render_template("list.html", error=error, POKEMON_DATA=filtered_pokemon)
-
 
 @pokemons_bp.route("/<int:id>/")
 @logged_user

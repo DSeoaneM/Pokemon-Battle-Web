@@ -120,17 +120,7 @@
             {{ (pokemon["height"]/10) }} m 
           </span>
           <span class="pokemon-weight">
-            {% if pokemon["weight"] > 4000 %}
-              <span class="size-superheavy">Super Heavy</span>
-            {% elif pokemon["weight"] > 1000 %}
-              <span class="size-heavy">Heavy</span>
-            {% elif pokemon["weight"] > 500 %}
-              <span class="size-normal">Normal</span>
-            {% elif pokemon["weight"] > 100 %}
-              <span class="size-light">Light</span>
-            {% else %}
-              <span class="size-superlight">Super Light</span>            
-            {% endif %}
+            <span class="size-{{ pokemon.weight_category()|lower|replace(' ', '') }}">{{ pokemon.weight_category() }}</span>
           </span>
         </p>
       </a>

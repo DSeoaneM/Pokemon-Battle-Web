@@ -15,37 +15,75 @@
     <a class="logout-button" href="{{ url_for('trainer.logout') }}">Logout: {{ session.trainer_name }}</a>
   {% endif %}
 
+  {% set starter = battle.participants[0].pokemon %}
+  {% set rival = battle.participants[1].pokemon %}
+
   <div class="rival-sprite">
-    <img src="{{ session.rival_pokemon['sprites']['front_default'] }}" alt="Back view of {{ session.rival_pokemon['name']|replace('-', ' ')|title }}" width="96" height="96">
+    <img src="{{ rival_sprite }}" alt="Front view of {{ rival.name|replace('-', ' ')|title }}" width="96" height="96">
   </div>
   <div class="rival-info">
-    <span>{{ session.rival_pokemon["name"]|replace("-", " ")|title }}</span>
-    HP: <meter value="{{ session.rival_pokemon['stats'][0]['value'] }}" max="{{ session.rival_pokemon['stats'][0]['value'] }}"></meter>
+    <span>{{ rival.name|replace("-", " ")|title }}</span>
+    HP: <meter value="{{ battle.current_hp(1) }}" max="{{ rival.max_hp }}"></meter>
   </div>
 
   <div class="starter-sprite">
-    <img src="{{ session.starter_pokemon['sprites']['back_default'] }}" alt=" Back view of {{ session.starter_pokemon['name']|replace('-', ' ')|title }}" width="96" height="96">
+    <img src="{{ starter_sprite }}" alt="Back view of {{ starter.name|replace('-', ' ')|title }}" width="96" height="96">
   </div>
   <div class="starter-info">
     <div>
-      <span>{{ session.starter_pokemon["name"]|replace("-", " ")|title }}</span>
-      <span>{{ session.trainer_name }}</span>
+      <span>{{ starter.name|replace("-", " ")|title }}</span>
+      <span>{{ battle.participants[0].trainer }}</span>
     </div>
-    HP: <meter value="{{ session.starter_pokemon['stats'][0]['value'] }}" max="{{ session.starter_pokemon['stats'][0]['value'] }}"></meter><span>{{ session.starter_pokemon['stats'][0]['value'] }}/{{ session.starter_pokemon['stats'][0]['value'] }}</span>
+    HP: <meter value="{{ battle.current_hp(0) }}" max="{{ starter.max_hp }}"></meter><span>{{ battle.current_hp(0) }}/{{ starter.max_hp }}</span>
     <table>
       <thead>
         <tr><th>Move</th><th>Type</th><th>ACC</th><th>POW</th></tr>
       </thead>
-    {% for move in session.starter_pokemon_moves %}
+    {% for move in starter.moves %}
       <tr>
-        <td>{{ move["name"]|replace('-', ' ')|capitalize }}</td>
-        <td><span class="type type-{{ move['type'] }}">{{ move["type"] }}</span></td>
-        <td>{{ move["accuracy"] if move["accuracy"] is not none else '—' }}</td>
-        <td>{{ move["power"] if move["power"] is not none else '—' }}</td>
+        <td>
+          <button class="move-button" type="submit" form="attack-form" name="move" value="{{ move.name }}" 
+          {% if battle.is_over() %}
+            disabled
+          {% endif %}>
+            {{ move.name|replace('-', ' ')|capitalize }}
+          </button>
+        </td>
+        <td><span class="type type-{{ move.type }}">{{ move.type }}</span></td>
+        <td>{{ move.accuracy if move.accuracy is not none else '—' }}</td>
+        <td>{{ move.power if move.power is not none else '—' }}</td>
       </tr>
     {% endfor %}
     </table>
   </div>
-    
+
+  <form id="attack-form" method="POST" action="{{ url_for('battle.battle') }}"></form>
+
+  <aside class="battle-panel">
+    {% if error %}
+      <p class="battle-error">{{ error }}</p>
+    {% endif %}
+
+    {% if battle.is_over() %}
+      <div class="battle-end">
+        <p>{{ battle.participants[battle.winner].trainer }} wins the battle!</p>
+        <form method="POST" action="{{ url_for('battle.battle') }}">
+          <button type="submit" name="action" value="new">New battle</button>
+        </form>
+        <a href="{{ url_for('pokemons.pokemon_list') }}">Back to Pokémon list</a>
+      </div>
+    {% else %}
+      <p class="battle-turn">Choose your next move!</p>
+    {% endif %}
+
+    <h2>Battle log</h2>
+    <ul class="battle-log">
+      {% for line in battle.log()|reverse %}
+        <li>{{ line }}</li>
+      {% else %}
+        <li>The battle has just started.</li>
+      {% endfor %}
+    </ul>
+  </aside>
 </body>
 </html>
